@@ -77,13 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VECTRALYA — Consultora de Cloud Computing" },
+      { title: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
       {
         name: "description",
         content:
           "Estrategia, arquitectura, seguridad y desarrollo de software cloud. Assessment de madurez, migraciones, FinOps, DevSecOps y formación para equipos técnicos.",
       },
-      { property: "og:title", content: "VECTRALYA — Consultora de Cloud Computing" },
+      { property: "og:title", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
       {
         property: "og:description",
         content:
@@ -91,14 +91,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://vectralya.com/" },
-      { property: "og:locale", content: "es_ES" },
-      { property: "og:locale:alternate", content: "es_PE" },
+      { property: "og:locale", content: "es_PE" },
+      { property: "og:locale:alternate", content: "es_CL" },
+      { property: "og:locale:alternate", content: "es_ES" },
       { property: "og:site_name", content: "VECTRALYA" },
       { property: "og:image", content: "https://vectralya.com/og-image.jpg" },
-      { property: "og:image:alt", content: "VECTRALYA — Consultora de Cloud Computing" },
+      { property: "og:image:alt", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
       { name: "robots", content: "index, follow" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "VECTRALYA — Consultora de Cloud Computing" },
+      { name: "twitter:title", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
       {
         name: "twitter:description",
         content:
@@ -109,6 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "canonical", href: "https://vectralya.com/" },
       { rel: "alternate", hrefLang: "es-PE", href: "https://vectralya.com/" },
+      { rel: "alternate", hrefLang: "es-CL", href: "https://vectralya.com/" },
       { rel: "alternate", hrefLang: "es-ES", href: "https://vectralya.com/" },
       { rel: "alternate", hrefLang: "x-default", href: "https://vectralya.com/" },
       {

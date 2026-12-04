@@ -25,18 +25,20 @@ const organizationJsonLd = {
   description: SITE_DESCRIPTION,
   areaServed: [
     { "@type": "Country", name: "Perú" },
+    { "@type": "Country", name: "Chile" },
     { "@type": "Country", name: "España" },
     { "@type": "City", name: "Lima" },
+    { "@type": "City", name: "Santiago" },
   ],
 };
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VECTRALYA — Consultora de Cloud Computing" },
+      { title: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
       { name: "description", content: SITE_DESCRIPTION },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "VECTRALYA — Consultora de Cloud Computing" },
+      { property: "og:title", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
       {
         property: "og:description",
         content:
@@ -45,12 +47,13 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://vectralya.com/" },
       { property: "og:locale", content: "es_PE" },
+      { property: "og:locale:alternate", content: "es_CL" },
       { property: "og:locale:alternate", content: "es_ES" },
       { property: "og:site_name", content: "VECTRALYA" },
       { property: "og:image", content: "https://vectralya.com/og-image.jpg" },
-      { property: "og:image:alt", content: "VECTRALYA — Consultora de Cloud Computing" },
+      { property: "og:image:alt", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "VECTRALYA — Consultora de Cloud Computing" },
+      { name: "twitter:title", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
       {
         name: "twitter:description",
         content:
@@ -61,6 +64,7 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "canonical", href: "https://vectralya.com/" },
       { rel: "alternate", hrefLang: "es-PE", href: "https://vectralya.com/" },
+      { rel: "alternate", hrefLang: "es-CL", href: "https://vectralya.com/" },
       { rel: "alternate", hrefLang: "es-ES", href: "https://vectralya.com/" },
       { rel: "alternate", hrefLang: "x-default", href: "https://vectralya.com/" },
     ],
@@ -425,7 +429,7 @@ function Contact() {
               <span className="grid size-9 place-items-center rounded-lg bg-accent/15 text-accent">
                 <MapPin className="size-4" />
               </span>
-              <span className="text-ink/80">Consultoría cloud en Perú y España · Remoto</span>
+              <span className="text-ink/80">Consultoría cloud en Perú, Chile y España · Remoto</span>
             </div>
           </div>
         </div>
