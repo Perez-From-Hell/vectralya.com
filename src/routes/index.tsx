@@ -451,38 +451,67 @@ function Process() {
 }
 
 function About() {
+  const facts = [
+    {
+      value: "8 años",
+      label: "En plataformas cloud (AWS, Azure y Google Cloud)",
+    },
+    {
+      value: "26 años",
+      label: "De trayectoria profesional en total",
+    },
+    {
+      value: "Remoto",
+      label: "Consultoría cloud para empresas en Perú y Chile",
+    },
+  ];
+
   return (
     <section id="sobre" className="relative z-10 mx-auto max-w-7xl scroll-mt-8 px-6 py-16">
       <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl lg:p-12">
-        <div className="max-w-3xl">
-          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-            Sobre VECTRALYA
-          </span>
-          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight">
-            Experiencia cloud con enfoque práctico
-          </h2>
-          <p className="mt-4 text-muted leading-relaxed">
-            VECTRALYA es una consultora de cloud computing que acompaña a empresas en Perú y Chile
-            en estrategia, arquitectura, seguridad y operaciones sobre AWS, Azure y Google Cloud.
-            Sumamos 8 años de experiencia en plataformas cloud y 26 años de trayectoria profesional
-            en total, con un modelo de trabajo remoto y transferencia de conocimiento al equipo
-            interno del cliente.
-          </p>
-          <p className="mt-4 text-muted leading-relaxed">
-            Nuestro enfoque es pragmático: diagnosticar con criterios objetivos, diseñar
-            arquitectura alineada al negocio e implementar con seguridad y FinOps desde el primer
-            día, sin dependencia permanente del proveedor.
-          </p>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:gap-2.5"
-          >
-            <Linkedin className="size-4" aria-hidden="true" />
-            Síguenos en LinkedIn
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </a>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+              Sobre VECTRALYA
+            </span>
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight">
+              Experiencia cloud con enfoque práctico
+            </h2>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:gap-2.5"
+            >
+              <Linkedin className="size-4" aria-hidden="true" />
+              Síguenos en LinkedIn
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+          <div className="space-y-4">
+            <p className="text-muted leading-relaxed">
+              VECTRALYA es una consultora de cloud computing que acompaña a empresas en Perú y Chile
+              en estrategia, arquitectura, seguridad y operaciones sobre AWS, Azure y Google Cloud,
+              con transferencia de conocimiento al equipo interno del cliente.
+            </p>
+            <p className="text-muted leading-relaxed">
+              Nuestro enfoque es pragmático: diagnosticar con criterios objetivos, diseñar
+              arquitectura alineada al negocio e implementar con seguridad y FinOps desde el primer
+              día, sin dependencia permanente del proveedor.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          {facts.map((fact) => (
+            <div
+              key={fact.value}
+              className="rounded-2xl border border-white/10 bg-brand/40 p-6"
+            >
+              <p className="font-display text-3xl font-bold text-accent">{fact.value}</p>
+              <p className="mt-2 text-sm text-muted">{fact.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
