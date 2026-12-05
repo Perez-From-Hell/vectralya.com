@@ -299,27 +299,27 @@ function Index() {
 
       <footer className="relative z-10 border-t border-white/10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-6 py-8 text-sm text-muted md:grid-cols-3">
-          <div className="flex items-center gap-2.5 justify-center md:justify-start">
+          <div className="flex items-center justify-center gap-3 md:justify-start">
             <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-indigo-500 font-display text-sm font-bold text-white">
               V
             </span>
             <span className="font-display font-semibold text-ink">VECTRALYA</span>
-          </div>
-
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-xs font-medium text-accent sm:text-sm">
-              <ShieldCheck className="size-3.5" />
-              Web libre de cookies de rastreo
-            </span>
             <a
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-muted transition hover:text-accent sm:text-sm"
+              aria-label="VECTRALYA en LinkedIn"
+              className="ml-1 inline-flex size-8 items-center justify-center rounded-lg border border-white/10 text-muted transition hover:border-accent/40 hover:text-accent"
             >
               <Linkedin className="size-3.5" aria-hidden="true" />
-              LinkedIn
             </a>
+          </div>
+
+          <div className="flex justify-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-xs font-medium text-accent sm:text-sm">
+              <ShieldCheck className="size-3.5" />
+              Web libre de cookies de rastreo
+            </span>
           </div>
 
           <div className="flex flex-col items-center gap-2 text-center text-xs text-muted md:items-end md:text-right">
