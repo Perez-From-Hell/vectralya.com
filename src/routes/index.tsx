@@ -8,98 +8,66 @@ import {
   AlertCircle,
   Loader2,
   ShieldCheck,
+  Linkedin,
 } from "lucide-react";
+
+const LINKEDIN_URL = "https://www.linkedin.com/company/vectralya";
 import heroCloud from "../assets/hero-cloud.jpg";
+import heroCloudWebp from "../assets/hero-cloud.webp";
 
-
+const SITE_TITLE = "Consultora Cloud en Perú y Chile | VECTRALYA";
 const SITE_DESCRIPTION =
-  "Estrategia, arquitectura, seguridad y desarrollo de software cloud. Assessment de madurez, migraciones, FinOps, DevSecOps y formación para equipos técnicos.";
+  "Consultora cloud en Perú y Chile: assessment, migración a la nube, arquitectura AWS/Azure/GCP, FinOps, DevSecOps e ISO 27001. Diagnóstico inicial sin compromiso.";
+const OG_DESCRIPTION =
+  "Consultora cloud para empresas en Perú y Chile. Estrategia, migración a la nube, arquitectura, seguridad y FinOps con AWS, Azure y Google Cloud.";
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "VECTRALYA",
-  url: "https://vectralya.com/",
-  logo: "https://vectralya.com/favicon.svg",
-  email: "hola@vectralya.com",
-  description: SITE_DESCRIPTION,
-  areaServed: [
-    { "@type": "Country", name: "Perú" },
-    { "@type": "Country", name: "Chile" },
-    { "@type": "Country", name: "España" },
-    { "@type": "City", name: "Lima" },
-    { "@type": "City", name: "Santiago" },
-  ],
-};
+const AREA_SERVED = [
+  { "@type": "Country", name: "Perú" },
+  { "@type": "Country", name: "Chile" },
+  { "@type": "Country", name: "España" },
+  { "@type": "City", name: "Lima" },
+  { "@type": "City", name: "Santiago" },
+] as const;
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
-      { name: "description", content: SITE_DESCRIPTION },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
-      {
-        property: "og:description",
-        content:
-          "Estrategia, arquitectura, seguridad y desarrollo de software cloud que transforman infraestructura en ventaja competitiva medible.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://vectralya.com/" },
-      { property: "og:locale", content: "es_PE" },
-      { property: "og:locale:alternate", content: "es_CL" },
-      { property: "og:locale:alternate", content: "es_ES" },
-      { property: "og:site_name", content: "VECTRALYA" },
-      { property: "og:image", content: "https://vectralya.com/og-image.jpg" },
-      { property: "og:image:alt", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
-      {
-        name: "twitter:description",
-        content:
-          "Estrategia, arquitectura, seguridad y desarrollo de software cloud que transforman infraestructura en ventaja competitiva medible.",
-      },
-      { name: "twitter:image", content: "https://vectralya.com/og-image.jpg" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://vectralya.com/" },
-      { rel: "alternate", hrefLang: "es-PE", href: "https://vectralya.com/" },
-      { rel: "alternate", hrefLang: "es-CL", href: "https://vectralya.com/" },
-      { rel: "alternate", hrefLang: "es-ES", href: "https://vectralya.com/" },
-      { rel: "alternate", hrefLang: "x-default", href: "https://vectralya.com/" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(organizationJsonLd),
-      },
-    ],
-  }),
-  component: Index,
-});
+const ORG_ID = "https://vectralya.com/#organization";
+const WEBSITE_ID = "https://vectralya.com/#website";
 
 const services = [
   {
     num: "01",
+    id: "estrategia-assessment",
     title: "Estrategia y Assessment",
     lead: "Diagnóstico de madurez cloud, readiness, roadmap de migración y FinOps orientado a resultados.",
+    support:
+      "Ayudamos a empresas en Perú y Chile a decidir cómo migrar a la nube con un assessment claro: estado actual, riesgos, costos estimados y un plan priorizado de consultoría AWS, Azure o Google Cloud.",
     items: [
       "Assessment de madurez cloud",
       "Cloud readiness assessment",
       "Roadmap de migración (lift-and-shift vs. re-arquitectura)",
-      "FinOps y optimización de costes",
+      "FinOps y optimización de costos",
     ],
   },
   {
     num: "02",
+    id: "arquitectura-implementacion",
     title: "Arquitectura e Implementación",
     lead: "Diseño y puesta en marcha de plataformas cloud que escalan sin fricción.",
-    items: ["Diseño de arquitecturas cloud-native", "Arquitectura multi-cloud o híbrida"],
+    support:
+      "Definimos e implementamos arquitectura cloud alineada al negocio: entornos seguros, automatizados y listos para crecer, con patrones cloud-native, híbridos o multi-cloud según tu realidad operativa.",
+    items: [
+      "Diseño de arquitecturas cloud-native",
+      "Arquitectura multi-cloud o híbrida",
+      "Implementación con Infrastructure as Code (IaC)",
+      "Landing zones y bases operativas en AWS, Azure o GCP",
+    ],
   },
   {
     num: "03",
+    id: "seguridad",
     title: "Seguridad",
     lead: "Postura defensiva integrada en cada capa, antes del despliegue, no después.",
+    support:
+      "Integramos DevSecOps y controles alineados a buenas prácticas e ISO 27001 para reducir exposición, endurecer identidades y proteger datos en la nube desde el diseño de la arquitectura.",
     items: [
       "Cloud security assessment (IAM, configuración, exposición)",
       "DevSecOps: seguridad integrada en el pipeline",
@@ -108,8 +76,11 @@ const services = [
   },
   {
     num: "04",
+    id: "formacion-mentoring",
     title: "Formación y Mentoring",
     lead: "Equipos autónomos, con criterio técnico propio y capacidad de operar lo construido.",
+    support:
+      "Capacitamos a tus equipos técnicos para operar, optimizar y evolucionar la plataforma cloud con autonomía, sin dependencia permanente del proveedor externo.",
     items: [
       "Capacitación interna en arquitectura cloud",
       "Mentoring técnico para equipos en transición",
@@ -118,8 +89,11 @@ const services = [
   },
   {
     num: "05",
+    id: "software-a-medida",
     title: "Software a Medida",
     lead: "Desarrollo y modernización de software sobre tu propia plataforma cloud.",
+    support:
+      "Desarrollamos y modernizamos aplicaciones legacy para que aprovechen la nube: APIs, integraciones y automatización que reducen fricción operativa y aceleran el time-to-market.",
     items: [
       "Desarrollo de software a medida",
       "Modernización de aplicaciones legacy",
@@ -129,8 +103,11 @@ const services = [
   },
   {
     num: "06",
+    id: "obsolescencia",
     title: "Obsolescencia de Software e Infraestructura",
-    lead: "Identificamos deuda técnica y componentes al final de su ciclo de vida antes de que se conviertan en riesgo operativo, de seguridad o de coste.",
+    lead: "Identificamos deuda técnica y componentes al final de su ciclo de vida antes de que se conviertan en riesgo operativo, de seguridad o de costo.",
+    support:
+      "Detectamos obsolescencia de software e infraestructura (EOL/EOS) y priorizamos la modernización por riesgo de negocio, cumplimiento y costo de mantenimiento.",
     items: [
       "Inventario y clasificación de stack obsoleto (SO, runtimes, frameworks, dependencias)",
       "Análisis de EOL/EOS y exposición a vulnerabilidades sin parche",
@@ -139,11 +116,97 @@ const services = [
   },
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": ORG_ID,
+      name: "VECTRALYA",
+      url: "https://vectralya.com/",
+      logo: "https://vectralya.com/favicon.svg",
+      email: "hola@vectralya.com",
+      description: SITE_DESCRIPTION,
+      sameAs: [LINKEDIN_URL],
+      areaServed: [...AREA_SERVED],
+      knowsAbout: [
+        "Cloud Computing",
+        "Consultoría cloud",
+        "Amazon Web Services",
+        "Microsoft Azure",
+        "Google Cloud",
+        "Migración a la nube",
+        "Arquitectura cloud",
+        "FinOps",
+        "DevSecOps",
+        "ISO 27001",
+        "Modernización de aplicaciones legacy",
+        "Obsolescencia de software",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios de consultoría cloud",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@id": `https://vectralya.com/#servicio-${s.id}` },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: "https://vectralya.com/",
+      name: "VECTRALYA",
+      description: SITE_DESCRIPTION,
+      inLanguage: "es",
+      publisher: { "@id": ORG_ID },
+    },
+    ...services.map((s) => ({
+      "@type": "Service",
+      "@id": `https://vectralya.com/#servicio-${s.id}`,
+      name: s.title,
+      description: `${s.lead} ${s.support}`,
+      url: `https://vectralya.com/#${s.id}`,
+      provider: { "@id": ORG_ID },
+      areaServed: [...AREA_SERVED],
+      serviceType: s.title,
+    })),
+  ],
+};
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { name: "robots", content: "index, follow" },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: OG_DESCRIPTION },
+      { property: "og:url", content: "https://vectralya.com/" },
+      { property: "og:image", content: "https://vectralya.com/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: SITE_TITLE },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: OG_DESCRIPTION },
+      { name: "twitter:image", content: "https://vectralya.com/og-image.jpg" },
+    ],
+    links: [{ rel: "canonical", href: "https://vectralya.com/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(jsonLd),
+      },
+    ],
+  }),
+  component: Index,
+});
+
 const process = [
   {
     step: "1",
     title: "Diagnosticamos",
-    text: "Mapeamos tu stack, costes y riesgos con criterios objetivos.",
+    text: "Mapeamos tu stack, costos y riesgos con criterios objetivos.",
   },
   {
     step: "2",
@@ -176,11 +239,11 @@ function Index() {
           </span>
           <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight lg:text-6xl">
             <span className="block text-accent">VECTRALYA</span>
-            Lleva tu nube al nivel de tu ambición.
+            Consultoría cloud que lleva tu nube al nivel de tu ambición.
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-            Estrategia, arquitectura, seguridad y operaciones cloud que transforman infraestructura
-            en ventaja competitiva medible.
+            Consultora cloud en Perú y Chile: estrategia, migración a la nube, arquitectura,
+            seguridad y operaciones que transforman infraestructura en ventaja competitiva medible.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -214,27 +277,42 @@ function Index() {
           </div>
         </div>
         <div className="rounded-3xl border border-white/10 bg-white/5 p-3 backdrop-blur-xl">
-          <img
-            src={heroCloud}
-            alt="Panel de control de infraestructura cloud con nodos de red iluminados"
-            width={1024}
-            height={768}
-            className="aspect-[4/3] w-full rounded-2xl object-cover"
-          />
+          <picture>
+            <source srcSet={heroCloudWebp} type="image/webp" />
+            <img
+              src={heroCloud}
+              alt="Infraestructura cloud VECTRALYA: panel de arquitectura con nodos de red iluminados"
+              width={1024}
+              height={768}
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[4/3] w-full rounded-2xl object-cover"
+            />
+          </picture>
         </div>
       </header>
 
       <Services />
       <Process />
+      <About />
       <Contact />
 
       <footer className="relative z-10 border-t border-white/10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-6 py-8 text-sm text-muted md:grid-cols-3">
-          <div className="flex items-center gap-2.5 justify-center md:justify-start">
+          <div className="flex items-center justify-center gap-3 md:justify-start">
             <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-indigo-500 font-display text-sm font-bold text-white">
               V
             </span>
             <span className="font-display font-semibold text-ink">VECTRALYA</span>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="VECTRALYA en LinkedIn"
+              className="ml-1 inline-flex size-8 items-center justify-center rounded-lg border border-white/10 text-muted transition hover:border-accent/40 hover:text-accent"
+            >
+              <Linkedin className="size-3.5" aria-hidden="true" />
+            </a>
           </div>
 
           <div className="flex justify-center">
@@ -244,7 +322,17 @@ function Index() {
             </span>
           </div>
 
-          <p className="text-center text-xs text-muted md:text-right">© 2026 VECTRALYA · Consultora de Cloud Computing</p>
+          <div className="flex flex-col items-center gap-2 text-center text-xs text-muted md:items-end md:text-right">
+            <p>© 2026 VECTRALYA · Consultora de Cloud Computing</p>
+            <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 md:justify-end">
+              <a href="/privacidad" className="transition hover:text-accent">
+                Privacidad
+              </a>
+              <a href="/aviso-legal" className="transition hover:text-accent">
+                Aviso legal
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
     </div>
@@ -267,6 +355,9 @@ function Nav() {
           </a>
           <a href="#proceso" className="transition hover:text-ink">
             Cómo trabajamos
+          </a>
+          <a href="#sobre" className="transition hover:text-ink">
+            Sobre nosotros
           </a>
         </div>
         <a
@@ -295,13 +386,15 @@ function Services() {
         {services.map((s) => (
           <div
             key={s.num}
-            className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:bg-white/[0.08]"
+            id={s.id}
+            className="scroll-mt-24 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:bg-white/[0.08]"
           >
             <div className="grid size-11 place-items-center rounded-xl bg-accent/15 font-display font-bold text-accent">
               {s.num}
             </div>
             <h3 className="mt-4 font-display text-xl font-semibold">{s.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{s.lead}</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink/75">{s.support}</p>
             <ul className="mt-4 space-y-2 text-sm text-ink/80">
               {s.items.map((item) => (
                 <li key={item} className="flex gap-2">
@@ -349,6 +442,74 @@ function Process() {
               <span className="font-display text-4xl font-bold text-accent/40">{p.step}</span>
               <h3 className="mt-3 font-display text-lg font-semibold">{p.title}</h3>
               <p className="mt-2 text-sm text-muted">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  const facts = [
+    {
+      value: "8 años",
+      label: "En plataformas cloud (AWS, Azure y Google Cloud)",
+    },
+    {
+      value: "26 años",
+      label: "De trayectoria profesional en total",
+    },
+    {
+      value: "Remoto",
+      label: "Consultoría cloud para empresas en Perú y Chile",
+    },
+  ];
+
+  return (
+    <section id="sobre" className="relative z-10 mx-auto max-w-7xl scroll-mt-8 px-6 py-16">
+      <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl lg:p-12">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+              Sobre VECTRALYA
+            </span>
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight">
+              Experiencia cloud con enfoque práctico
+            </h2>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:gap-2.5"
+            >
+              <Linkedin className="size-4" aria-hidden="true" />
+              Síguenos en LinkedIn
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+          <div className="space-y-4">
+            <p className="text-muted leading-relaxed">
+              VECTRALYA es una consultora de cloud computing que acompaña a empresas en Perú y Chile
+              en estrategia, arquitectura, seguridad y operaciones sobre AWS, Azure y Google Cloud,
+              con transferencia de conocimiento al equipo interno del cliente.
+            </p>
+            <p className="text-muted leading-relaxed">
+              Nuestro enfoque es pragmático: diagnosticar con criterios objetivos, diseñar
+              arquitectura alineada al negocio e implementar con seguridad y FinOps desde el primer
+              día, sin dependencia permanente del proveedor.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          {facts.map((fact) => (
+            <div
+              key={fact.value}
+              className="rounded-2xl border border-white/10 bg-brand/40 p-6"
+            >
+              <p className="font-display text-3xl font-bold text-accent">{fact.value}</p>
+              <p className="mt-2 text-sm text-muted">{fact.label}</p>
             </div>
           ))}
         </div>
@@ -429,7 +590,7 @@ function Contact() {
               <span className="grid size-9 place-items-center rounded-lg bg-accent/15 text-accent">
                 <MapPin className="size-4" />
               </span>
-              <span className="text-ink/80">Consultoría cloud en Perú, Chile y España · Remoto</span>
+              <span className="text-ink/80">Consultoría cloud en Perú y Chile · Remoto</span>
             </div>
           </div>
         </div>

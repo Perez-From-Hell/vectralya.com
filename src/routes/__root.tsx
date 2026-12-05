@@ -14,19 +14,19 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-brand px-4 font-sans text-ink">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <h1 className="font-display text-7xl font-bold">404</h1>
+        <h2 className="mt-4 font-display text-xl font-semibold">Página no encontrada</h2>
+        <p className="mt-2 text-sm text-muted">
+          La página que buscas no existe o se ha movido.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-brand transition hover:bg-accent/90"
           >
-            Go home
+            Volver al inicio
           </Link>
         </div>
       </div>
@@ -77,42 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
-      {
-        name: "description",
-        content:
-          "Estrategia, arquitectura, seguridad y desarrollo de software cloud. Assessment de madurez, migraciones, FinOps, DevSecOps y formación para equipos técnicos.",
-      },
-      { property: "og:title", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
-      {
-        property: "og:description",
-        content:
-          "Estrategia, arquitectura, seguridad y desarrollo de software cloud que transforman infraestructura en ventaja competitiva medible.",
-      },
+      { name: "robots", content: "index, follow" },
+      { property: "og:site_name", content: "VECTRALYA" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://vectralya.com/" },
       { property: "og:locale", content: "es_PE" },
       { property: "og:locale:alternate", content: "es_CL" },
-      { property: "og:locale:alternate", content: "es_ES" },
-      { property: "og:site_name", content: "VECTRALYA" },
-      { property: "og:image", content: "https://vectralya.com/og-image.jpg" },
-      { property: "og:image:alt", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
-      { name: "robots", content: "index, follow" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "VECTRALYA — Consultora Cloud en Perú, Chile y España" },
-      {
-        name: "twitter:description",
-        content:
-          "Estrategia, arquitectura, seguridad y desarrollo de software cloud que transforman infraestructura en ventaja competitiva medible.",
-      },
-      { name: "twitter:image", content: "https://vectralya.com/og-image.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://vectralya.com/" },
-      { rel: "alternate", hrefLang: "es-PE", href: "https://vectralya.com/" },
-      { rel: "alternate", hrefLang: "es-CL", href: "https://vectralya.com/" },
-      { rel: "alternate", hrefLang: "es-ES", href: "https://vectralya.com/" },
-      { rel: "alternate", hrefLang: "x-default", href: "https://vectralya.com/" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -132,7 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "icon", href: "/favicon-192.png", type: "image/png", sizes: "192x192" },
+      { rel: "icon", href: "/favicon-512.png", type: "image/png", sizes: "512x512" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -143,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-PE">
+    <html lang="es">
       <head>
         <HeadContent />
       </head>
