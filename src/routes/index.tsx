@@ -31,7 +31,6 @@ const AREA_SERVED = [
 
 const ORG_ID = "https://vectralya.com/#organization";
 const WEBSITE_ID = "https://vectralya.com/#website";
-const FAQ_ID = "https://vectralya.com/#faq";
 
 const services = [
   {
@@ -117,49 +116,6 @@ const services = [
   },
 ];
 
-const faqs = [
-  {
-    question: "¿Cuánto cuesta migrar a la nube en Perú?",
-    answer:
-      "El costo depende del tamaño del stack, el volumen de datos, si es lift-and-shift o re-arquitectura, y del proveedor (AWS, Azure o Google Cloud). En VECTRALYA partimos de un assessment para estimar esfuerzo, riesgos y costos de infraestructura y operación, sin cifras genéricas que no apliquen a tu caso.",
-  },
-  {
-    question: "¿Qué es un assessment de madurez cloud?",
-    answer:
-      "Es un diagnóstico estructurado del estado actual de tu infraestructura, aplicaciones, seguridad, procesos y costos. Identifica gaps de readiness, prioriza iniciativas y define un roadmap realista de migración o modernización cloud.",
-  },
-  {
-    question: "¿Trabajan con empresas en Chile de forma remota?",
-    answer:
-      "Sí. Atendemos empresas en Chile y Perú de forma remota, con workshops, arquitectura e implementación por videollamada y colaboración asíncrona. Si más adelante hay oficina física, lo actualizaremos en el sitio.",
-  },
-  {
-    question: "¿AWS, Azure o Google Cloud: cuál conviene a mi empresa?",
-    answer:
-      "Depende de tu stack actual, skills del equipo, requisitos de cumplimiento, integraciones y modelo de costos. Evaluamos los tres ecosistemas y recomendamos la opción (o un enfoque híbrido/multi-cloud) alineada a tu negocio, no a una preferencia de marca.",
-  },
-  {
-    question: "¿Qué es FinOps y cómo ayuda a reducir costos cloud?",
-    answer:
-      "FinOps es la práctica de gobernar el gasto cloud con visibilidad, accountability y optimización continua. Ayuda a evitar desperdicio (recursos ociosos, tamaños incorrectos, almacenamiento sin ciclo de vida) y a alinear costos con el valor de negocio.",
-  },
-  {
-    question: "¿Cómo abordan seguridad, DevSecOps e ISO 27001?",
-    answer:
-      "Integramos seguridad desde el diseño: IAM, configuración segura, controles en el pipeline (DevSecOps) y alineación a buenas prácticas e ISO 27001. El alcance exacto se define según tu sector, datos sensibles y madurez actual.",
-  },
-  {
-    question: "¿Ayudan a modernizar aplicaciones legacy u obsoletas?",
-    answer:
-      "Sí. Inventariamos software e infraestructura en fin de vida (EOL/EOS), evaluamos riesgo y definimos un plan de modernización o reemplazo priorizado por impacto de negocio, seguridad y costo de mantenimiento.",
-  },
-  {
-    question: "¿Cómo empiezo con VECTRALYA?",
-    answer:
-      "Puedes solicitar un diagnóstico inicial de 90 minutos sobre tu stack actual. Cuéntanos tu reto en el formulario de contacto o escribe a hola@vectralya.com; respondemos en menos de 24 horas laborables.",
-  },
-];
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -215,21 +171,6 @@ const jsonLd = {
       areaServed: [...AREA_SERVED],
       serviceType: s.title,
     })),
-    {
-      "@type": "FAQPage",
-      "@id": FAQ_ID,
-      url: "https://vectralya.com/#faq",
-      mainEntity: faqs.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
-      isPartOf: { "@id": WEBSITE_ID },
-      about: { "@id": ORG_ID },
-    },
   ],
 };
 
@@ -354,7 +295,6 @@ function Index() {
       <Services />
       <Process />
       <About />
-      <Faq />
       <Contact />
 
       <footer className="relative z-10 border-t border-white/10">
@@ -418,9 +358,6 @@ function Nav() {
           </a>
           <a href="#sobre" className="transition hover:text-ink">
             Sobre nosotros
-          </a>
-          <a href="#faq" className="transition hover:text-ink">
-            FAQ
           </a>
         </div>
         <a
@@ -547,68 +484,6 @@ function About() {
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
         </div>
-
-        <div className="mt-10 border-t border-white/10 pt-8">
-          <h3 className="font-display text-xl font-semibold">Señales de confianza</h3>
-          <p className="mt-2 max-w-2xl text-sm text-muted">
-            Publicaremos aquí certificaciones, casos de éxito y testimonios cuando tengamos
-            material verificable. Por ahora quedan como espacio reservado.
-          </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-dashed border-white/15 bg-brand/30 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">TODO</p>
-              <h4 className="mt-2 font-display font-semibold">Certificaciones</h4>
-              <p className="mt-2 text-sm text-muted">
-                AWS, Azure, Google Cloud e ISO 27001 — pendiente de datos reales para publicar.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-dashed border-white/15 bg-brand/30 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">TODO</p>
-              <h4 className="mt-2 font-display font-semibold">Casos de éxito</h4>
-              <p className="mt-2 text-sm text-muted">
-                Historias de migración, FinOps o modernización — pendiente de autorización del
-                cliente.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-dashed border-white/15 bg-brand/30 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">TODO</p>
-              <h4 className="mt-2 font-display font-semibold">Testimonios</h4>
-              <p className="mt-2 text-sm text-muted">
-                Citas de clientes con nombre y cargo — pendiente de recopilar y aprobar.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Faq() {
-  return (
-    <section id="faq" className="relative z-10 mx-auto max-w-7xl scroll-mt-8 px-6 py-16">
-      <div className="mb-10 max-w-2xl">
-        <span className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-          Preguntas frecuentes
-        </span>
-        <h2 className="mt-3 font-display text-4xl font-bold tracking-tight">
-          Respuestas claras para empresas en Perú y Chile
-        </h2>
-        <p className="mt-3 text-muted">
-          Dudas habituales sobre migración a la nube, assessment, costos, seguridad y cómo
-          trabajamos de forma remota.
-        </p>
-      </div>
-      <div className="space-y-4">
-        {faqs.map((item) => (
-          <div
-            key={item.question}
-            className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
-          >
-            <h3 className="font-display text-lg font-semibold">{item.question}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{item.answer}</p>
-          </div>
-        ))}
       </div>
     </section>
   );
