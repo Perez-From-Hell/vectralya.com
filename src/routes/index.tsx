@@ -325,10 +325,10 @@ function Index() {
           <div className="flex flex-col items-center gap-2 text-center text-xs text-muted md:items-end md:text-right">
             <p>© 2026 VECTRALYA · Consultora de Cloud Computing</p>
             <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 md:justify-end">
-              <a href="/privacidad" className="transition hover:text-accent">
+              <a href="/privacidad/" className="transition hover:text-accent">
                 Privacidad
               </a>
-              <a href="/aviso-legal" className="transition hover:text-accent">
+              <a href="/aviso-legal/" className="transition hover:text-accent">
                 Aviso legal
               </a>
             </p>
