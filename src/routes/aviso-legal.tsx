@@ -71,11 +71,13 @@ function AvisoLegalPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-display text-xl font-semibold text-ink">5. Limitación de responsabilidad</h2>
+        <h2 className="font-display text-xl font-semibold text-ink">
+          5. Limitación de responsabilidad
+        </h2>
         <p>
-          VECTRALYA procura la exactitud de la información publicada, pero no garantiza la
-          ausencia de errores tipográficos ni la idoneidad de los contenidos para un caso
-          concreto. El uso de la información del sitio es bajo responsabilidad del usuario.
+          VECTRALYA procura la exactitud de la información publicada, pero no garantiza la ausencia
+          de errores tipográficos ni la idoneidad de los contenidos para un caso concreto. El uso de
+          la información del sitio es bajo responsabilidad del usuario.
         </p>
       </section>
 
@@ -83,8 +85,7 @@ function AvisoLegalPage() {
         <h2 className="font-display text-xl font-semibold text-ink">6. Enlaces externos</h2>
         <p>
           Este sitio puede enlazar a recursos de terceros (por ejemplo, LinkedIn o proveedores
-          cloud). VECTRALYA no controla ni responde por el contenido o las políticas de esos
-          sitios.
+          cloud). VECTRALYA no controla ni responde por el contenido o las políticas de esos sitios.
         </p>
       </section>
 

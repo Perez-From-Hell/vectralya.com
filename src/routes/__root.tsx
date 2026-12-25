@@ -18,9 +18,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="font-display text-7xl font-bold">404</h1>
         <h2 className="mt-4 font-display text-xl font-semibold">Página no encontrada</h2>
-        <p className="mt-2 text-sm text-muted">
-          La página que buscas no existe o se ha movido.
-        </p>
+        <p className="mt-2 text-sm text-muted">La página que buscas no existe o se ha movido.</p>
         <div className="mt-6">
           <Link
             to="/"

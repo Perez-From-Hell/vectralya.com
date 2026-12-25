@@ -1,0 +1,11 @@
+name: VECTRALYA CodeQL
+
+queries:
+  - uses: security-extended
+
+paths-ignore:
+  - node_modules
+  - dist
+  - .output
+  - .tanstack
+  - src/routeTree.gen.ts

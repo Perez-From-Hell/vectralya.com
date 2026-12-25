@@ -504,10 +504,7 @@ function About() {
 
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
           {facts.map((fact) => (
-            <div
-              key={fact.value}
-              className="rounded-2xl border border-white/10 bg-brand/40 p-6"
-            >
+            <div key={fact.value} className="rounded-2xl border border-white/10 bg-brand/40 p-6">
               <p className="font-display text-3xl font-bold text-accent">{fact.value}</p>
               <p className="mt-2 text-sm text-muted">{fact.label}</p>
             </div>
@@ -555,7 +552,7 @@ function Contact() {
         setStatus("error");
         setErrorMessage(
           data.message ||
-          "No se pudo enviar el mensaje. Por favor intenta más tarde o escríbenos a hola@vectralya.com.",
+            "No se pudo enviar el mensaje. Por favor intenta más tarde o escríbenos a hola@vectralya.com.",
         );
       }
     } catch {

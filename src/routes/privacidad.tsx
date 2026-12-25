@@ -46,8 +46,8 @@ function PrivacidadPage() {
       <section className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-ink">2. Datos que recogemos</h2>
         <p>
-          Solo tratamos los datos que nos envías voluntariamente mediante el formulario de
-          contacto o por correo electrónico: nombre, empresa (opcional), email y mensaje.
+          Solo tratamos los datos que nos envías voluntariamente mediante el formulario de contacto
+          o por correo electrónico: nombre, empresa (opcional), email y mensaje.
         </p>
       </section>
 
@@ -62,13 +62,15 @@ function PrivacidadPage() {
       <section className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-ink">4. Base legitimadora</h2>
         <p>
-          El tratamiento se basa en tu consentimiento al enviar el formulario o el correo, y en
-          el interés legítimo de atender solicitudes de información profesional.
+          El tratamiento se basa en tu consentimiento al enviar el formulario o el correo, y en el
+          interés legítimo de atender solicitudes de información profesional.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-display text-xl font-semibold text-ink">5. Encargados y herramientas</h2>
+        <h2 className="font-display text-xl font-semibold text-ink">
+          5. Encargados y herramientas
+        </h2>
         <p>
           El formulario web utiliza Web3Forms para el envío de mensajes. El proveedor trata los
           datos como encargado del envío. No incorporamos cookies de publicidad ni de analítica de
@@ -79,8 +81,8 @@ function PrivacidadPage() {
       <section className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-ink">6. Conservación</h2>
         <p>
-          Conservamos los mensajes el tiempo necesario para gestionar la consulta y las
-          obligaciones legales aplicables. Puedes solicitar la eliminación escribiendo a{" "}
+          Conservamos los mensajes el tiempo necesario para gestionar la consulta y las obligaciones
+          legales aplicables. Puedes solicitar la eliminación escribiendo a{" "}
           <a href="mailto:hola@vectralya.com" className="text-accent hover:underline">
             hola@vectralya.com
           </a>
